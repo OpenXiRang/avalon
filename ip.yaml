@@ -1,0 +1,24 @@
+name: avalon
+version: 0.1.0
+spec: '0.3'
+kind: library
+lang:
+- bsv
+- bh
+identity:
+  slug: avalon-xirang-bsv
+  display_name: Avalon-MM and Avalon-ST bindings for neutral contracts
+  summary: Binds RegIf/RegTarget and Stream contracts to Avalon-MM and Avalon-ST pins plus flat 32-bit BVI adapters.
+  category: infrastructure
+  maturity: simulated
+deps:
+  hwcore: ^0.1
+params:
+  aw:
+    type: choice
+    values: [8, 16, 32]
+    default: 8
+  dw:
+    type: choice
+    values: [32, 64]
+    default: 32

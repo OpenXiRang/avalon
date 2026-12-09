@@ -1,0 +1,35 @@
+package AvalonCodec(
+  avmmEncodeResp,
+  avmmDecodeErr,
+  avmmKeepCount,
+  avstEmptyToKeep,
+  avstKeepToEmpty
+) where
+
+import qualified List
+
+avmmEncodeResp :: Bool -> Bit 2
+avmmEncodeResp er = if er then 2 else 0
+
+avmmDecodeErr :: Bit 2 -> Bool
+avmmDecodeErr resp = resp /= 0
+
+avmmKeepCount :: Bit kw -> Bit 8
+avmmKeepCount k =
+  let n :: Integer = valueOf kw
+      step :: Integer -> Bit 8 -> Bit 8
+      step i acc = acc + (if k[i:i] == 1 then 1 else 0)
+  in List.foldr step 0 (List.upto 0 (n - 1))
+
+avstEmptyToKeep :: Bool -> Bit 8 -> Bit kw
+avstEmptyToKeep eop empty =
+  let allOnes :: Bit kw = invert 0
+      sh :: Bit 8 = empty
+  in if eop then (allOnes >> sh) else allOnes
+
+avstKeepToEmpty :: Bit kw -> Bit 8
+avstKeepToEmpty k =
+  let n :: Integer = valueOf kw
+      total :: Bit 8 = fromInteger n
+      ones :: Bit 8 = avmmKeepCount k
+  in if ones <= total then total - ones else 0
