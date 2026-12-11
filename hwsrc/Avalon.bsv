@@ -360,7 +360,7 @@ module mkAvmmTgtAdopt#(AvmmTgtPins p)(RegTarget#(32, 32));
   method RegRsp#(32) rsp      = ansX;
 endmodule
 
-// Avalon Streaming (Avalon-ST) adapters bridging hwcore StreamSrc / StreamSnk.
+// Avalon Streaming (Avalon-ST) adapters bridging xrabi StreamSrc / StreamSnk.
 interface AvstMasterPins#(numeric type dw, numeric type kw);
   (* always_ready, result = "valid" *)         method Bool     valid;
   (* always_ready, result = "data" *)          method Bit#(dw) data;

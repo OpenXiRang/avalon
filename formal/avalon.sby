@@ -1,0 +1,15 @@
+[options]
+mode bmc
+depth 6
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal mkAvalonFormalTop.v
+read -formal -sv avalon_props.sv
+prep -top avalon_props
+
+[files]
+build/mkAvalonFormalTop.v
+avalon_props.sv
